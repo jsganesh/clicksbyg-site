@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the photo side of clicksbyg.com from photos/site.json.
 
-    python3 tools/publish.py
+    uv run tools/publish.py
 
 Makes metadata-free web copies in img/ of each export in photos/source/
 (only when the export is newer), then regenerates the home, collection,

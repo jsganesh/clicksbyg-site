@@ -6,11 +6,11 @@ generated locally and committed. `README.md` has the full workflow; read it firs
 
 ## Commands
 ```sh
-pip install -r requirements.txt          # Pillow, pinned
-python3 tools/publish.py                 # regenerate photo pages, img/, sitemap, robots, 404
-python3 tools/check_site.py              # metadata stripped, every link and image resolves
+uv venv && uv pip install -r requirements.txt  # .venv with pinned Pillow (Python from .python-version)
+uv run tools/publish.py                  # regenerate photo pages, img/, sitemap, robots, 404
+uv run tools/check_site.py               # metadata stripped, every link and image resolves
 node tools/swipe_test.js assets/gallery.js   # only when gallery.js changes
-python3 tools/instagram_test.py          # only when instagram.py changes
+uv run tools/instagram_test.py           # only when instagram.py changes
 python3 -m http.server 8765 --bind 127.0.0.1 # preview (launch config "site")
 ```
 Run `publish.py` then `check_site.py` before every commit that touches photos.

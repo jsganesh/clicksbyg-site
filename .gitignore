@@ -3,3 +3,5 @@ photos/source/
 .DS_Store
 # Instagram post kits from publish.py: delete each once posted.
 instagram/
+# Local Python environment (uv venv).
+.venv/

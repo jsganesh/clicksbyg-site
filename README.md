@@ -43,8 +43,8 @@ Don't edit these by hand. Change `photos/site.json` or the HTML in
    `settings`, `print_url`, `license_url`, and `focus`: the subject's position
    as `"x% y%"` so crops keep it in frame). Order in the list is the order on the site;
    the first `"featured": true` photo is the home-page hero.
-3. Run `python3 tools/publish.py` (needs Pillow: `pip install -r requirements.txt`).
-4. Run `python3 tools/check_site.py`: it checks metadata is stripped and
+3. Run `uv run tools/publish.py` (needs Pillow: once, `uv venv && uv pip install -r requirements.txt`).
+4. Run `uv run tools/check_site.py`: it checks metadata is stripped and
    every link and image resolves.
    If you change `assets/gallery.js`, also run `node tools/swipe_test.js assets/gallery.js`.
 5. Preview, then commit and push.

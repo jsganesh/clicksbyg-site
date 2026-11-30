@@ -1,4 +1,4 @@
-"""Checks for instagram.py:  python3 tools/instagram_test.py"""
+"""Checks for instagram.py:  uv run tools/instagram_test.py"""
 from PIL import Image
 
 from instagram import WIDTH, caption, feed_image
