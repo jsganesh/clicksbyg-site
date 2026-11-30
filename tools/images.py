@@ -23,16 +23,19 @@ def credit_exif(artist, notice):
 
 
 def encode(photo, src, img_dir, exif):
-    """Write any stale web copies and add w, h, ar and bg to photo."""
+    """Write any stale web copies and add w, h, ar and bg to photo.
+    Returns True when it wrote them."""
     with Image.open(src) as im:
         # Apply the camera's rotation now, because the EXIF that holds it is dropped.
         im = ImageOps.exif_transpose(im).convert("RGB")
         w, h = im.size
-        if _stale(src, outputs(photo["slug"], img_dir), exif):
+        fresh = _stale(src, outputs(photo["slug"], img_dir), exif)
+        if fresh:
             _write_sizes(im, photo["slug"], img_dir, exif)
             print("encoded", photo["slug"])
         avg = im.resize((1, 1), Image.LANCZOS).getpixel((0, 0))
     photo.update(w=w, h=h, ar=round(w / h, 4), bg="#%02x%02x%02x" % avg)
+    return fresh
 
 
 def _stale(src, outs, exif):

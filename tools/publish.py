@@ -6,7 +6,8 @@
 Makes metadata-free web copies in img/ of each export in photos/source/
 (only when the export is newer), then regenerates the home, collection,
 photo, about, licensing and contact pages, assets/photos.css,
-sitemap.xml and robots.txt. The app pages
+sitemap.xml and robots.txt, and an Instagram kit in instagram/ for each
+new or updated photo. The app pages
 (/apps/, /philatally/, /stampalbum-pro/) are hand-written and never touched.
 """
 import json
@@ -16,6 +17,7 @@ import sys
 from html import escape as e
 from pathlib import Path
 
+import instagram
 import seo
 import sitemap
 from images import credit_exif, encode, outputs, picture
@@ -38,6 +40,7 @@ def load():
     if handle and not HANDLE.fullmatch(handle):
         sys.exit(f"site.instagram {handle!r}: use the handle only, without @ or a URL")
     exif = credit_exif(data["site"]["name"], copyright_notice(data["site"]))
+    data["fresh"] = []
     for p in data["photos"]:
         src = ROOT / "photos" / "source" / p["file"]
         if not src.exists():
@@ -45,7 +48,8 @@ def load():
         # focus is written into CSS, so only "x% y%" gets through.
         if not FOCUS.fullmatch(p.setdefault("focus", "50% 50%")):
             sys.exit(f"{p['slug']}: focus must look like \"60% 40%\", got {p['focus']!r}")
-        encode(p, src, ROOT / "img", exif)
+        if encode(p, src, ROOT / "img", exif):
+            data["fresh"].append((p, src))
     data["by_slug"] = {p["slug"]: p for p in data["photos"]}
     data["by_coll"] = {c["slug"]: [p for p in data["photos"] if p["collection"] == c["slug"]]
                        for c in data["collections"]}
@@ -212,6 +216,13 @@ def build_404(d):
                                   head='<meta name="robots" content="noindex">'))
 
 
+def write_kits(d):
+    # Only photos new or updated this run, so old posts don't pile up.
+    tags = {c["slug"]: c.get("hashtags", []) for c in d["collections"]}
+    for p, src in d["fresh"]:
+        instagram.write_kit(p, src, ROOT / "instagram", tags.get(p["collection"], []))
+
+
 def build():
     d = load()
     # These folders are entirely generated; clearing them drops pages for
@@ -230,6 +241,7 @@ def build():
     build_contact(d["site"])
     build_404(d)
     sitemap.build(ROOT, d["photos"])
+    write_kits(d)
     print(f"built {len(d['photos'])} photos in {len(d['collections'])} collections")
 
 

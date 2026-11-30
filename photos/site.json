@@ -22,63 +22,100 @@
       "title": "Birds",
       "blurb": "Wings, feathers and the moment before flight.",
       "cover": "brahminy-kite-face-on",
-      "kind": "Bird"
+      "kind": "Bird",
+      "hashtags": [
+        "#birdphotography",
+        "#birds",
+        "#birdwatching"
+      ]
     },
     {
       "slug": "wildlife",
       "title": "Wildlife",
       "blurb": "Animals in their own places, on their own terms.",
       "cover": "fur-seal-pups",
-      "kind": "Wildlife"
+      "kind": "Wildlife",
+      "hashtags": [
+        "#wildlifephotography",
+        "#wildlife"
+      ]
     },
     {
       "slug": "landscapes",
       "title": "Landscapes",
       "blurb": "Mountains, coast and the long blue hour.",
       "cover": "new-brighton-pier-at-sunrise",
-      "kind": "Landscape"
+      "kind": "Landscape",
+      "hashtags": [
+        "#landscapephotography",
+        "#landscape"
+      ]
     },
     {
       "slug": "cityscapes",
       "title": "Cityscapes",
       "blurb": "Streets, skylines and city light.",
       "cover": "auckland-waterfront-at-dawn",
-      "kind": "Cityscape"
+      "kind": "Cityscape",
+      "hashtags": [
+        "#cityscape",
+        "#architecture"
+      ]
     },
     {
       "slug": "astro",
       "title": "Night sky",
       "blurb": "The Milky Way over dark ridges and still water.",
       "cover": "milky-way-over-snowy-ridge",
-      "kind": "Night Sky"
+      "kind": "Night Sky",
+      "hashtags": [
+        "#astrophotography",
+        "#milkyway",
+        "#nightsky"
+      ]
     },
     {
       "slug": "flowers",
       "title": "Flowers",
       "blurb": "Blossoms close up, in garden and wild light.",
       "cover": "manuka-blossom",
-      "kind": "Flower"
+      "kind": "Flower",
+      "hashtags": [
+        "#flowerphotography",
+        "#flowers"
+      ]
     },
     {
       "slug": "insects",
       "title": "Insects",
       "blurb": "Damselflies, dragonflies and bees, up close.",
       "cover": "damselfly-mirrored",
-      "kind": "Insect"
+      "kind": "Insect",
+      "hashtags": [
+        "#macrophotography",
+        "#insects"
+      ]
     },
     {
       "slug": "fireworks",
       "title": "Fireworks",
       "blurb": "Light, smoke and a few seconds of colour.",
       "cover": "red-fireworks-in-bloom",
-      "kind": "Fireworks"
+      "kind": "Fireworks",
+      "hashtags": [
+        "#fireworks",
+        "#nightphotography"
+      ]
     },
     {
       "slug": "others",
       "title": "Odds and ends",
       "blurb": "Things that caught the light.",
       "cover": "guanyin-in-lamplight",
-      "kind": "Fine Art"
+      "kind": "Fine Art",
+      "hashtags": [
+        "#photography"
+      ]
     }
   ],
   "photos": [

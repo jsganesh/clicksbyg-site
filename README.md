@@ -48,6 +48,10 @@ Don't edit these by hand. Change `photos/site.json` or the HTML in
    every link and image resolves.
    If you change `assets/gallery.js`, also run `node tools/swipe_test.js assets/gallery.js`.
 5. Preview, then commit and push.
+6. Post to Instagram: each new or updated photo gets `instagram/<slug>/` with a
+   1080 px image and `caption.txt`. AirDrop the image, paste the caption, then
+   delete the folder. Hashtags per collection are in `site.json` (`hashtags`).
+   To make a kit for an older photo, `touch` its source file and run `publish.py`.
 
 `print_url` / `license_url` can be a Stripe Payment Link, a Lemon Squeezy or
 Gumroad product, or a print-on-demand shop page. Without them, the buttons
