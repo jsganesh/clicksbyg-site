@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the site before pushing:  python3 tools/check_site.py
+"""Check the site before pushing:  uv run tools/check_site.py
 
 1. Encoding keeps only artist and copyright (no GPS or camera details),
    applies camera rotation and never upscales, tested on a synthetic export in a temp folder.
