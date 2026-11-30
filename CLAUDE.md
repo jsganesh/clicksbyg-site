@@ -1,0 +1,34 @@
+# clicksbyg.com
+
+Photography site plus the apps' support and privacy pages. Plain HTML served by
+GitHub Pages from `main` (CNAME `clicksbyg.com`). No server build: photo pages are
+generated locally and committed. `README.md` has the full workflow; read it first.
+
+## Commands
+```sh
+pip install -r requirements.txt          # Pillow, pinned
+python3 tools/publish.py                 # regenerate photo pages, img/, sitemap, robots, 404
+python3 tools/check_site.py              # metadata stripped, every link and image resolves
+node tools/swipe_test.js assets/gallery.js   # only when gallery.js changes
+python3 -m http.server 8765 --bind 127.0.0.1 # preview (launch config "site")
+```
+Run `publish.py` then `check_site.py` before every commit that touches photos.
+
+## Rules
+- Generated files (`index.html`, `collections/`, `photo/`, `img/`, `sitemap.xml`,
+  `robots.txt`, `404.html`, `assets/photos.css`) are never edited by hand. Change
+  `photos/site.json` or `tools/templates/`, then run `publish.py`.
+- Titles and descriptions come from `tools/seo.py` and each photo's `species`, `place`,
+  `caption`. Fix SEO text there, not in the HTML.
+- `photos/source/` is git-ignored. Full-size originals (TIFF/JPEG) live on the
+  external disk Extreme Pro; build web copies from those, never from the small copies.
+- Keep places of nesting birds and sensitive species vague (see `site.about`).
+- App pages (`apps/`, `philatally/`, `stampalbum-pro/`, `birdtally/`) are hand-written.
+  Their URLs are linked from the App Store and must not move. Each app's privacy and
+  support links stay on that app's own pages.
+- PhilaTally privacy/support text is duplicated in the `philatally-privacy` repo.
+  Change both.
+- `robots.txt` blocks AI-training crawlers on purpose (licensing terms).
+
+## Outside the repo
+- Google Search Console (indexing requests) needs the owner's own sign-in.
