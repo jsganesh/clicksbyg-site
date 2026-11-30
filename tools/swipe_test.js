@@ -8,7 +8,7 @@ function run(start, end) {
   const links = { next: { href: "/photo/next/" }, prev: { href: "/photo/prev/" } };
   const location = { href: "/photo/here/" };
   const document = {
-    addEventListener() {}, activeElement: null,
+    addEventListener() {}, activeElement: null, querySelectorAll: () => [],
     querySelector: (q) => q === ".photo-frame" ? frame : links[(q.match(/rel="(\w+)"/) || [])[1]] || null,
   };
   new Function("document", "location", src)(document, location);

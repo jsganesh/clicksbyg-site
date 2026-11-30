@@ -22,3 +22,21 @@ frame?.addEventListener("touchend", (ev) => {
   const link = document.querySelector(`.pager a[rel="${dx < 0 ? "next" : "prev"}"]`);
   if (link) location.href = link.href;
 });
+
+// Email links do nothing on a computer with no mail app set up, so the
+// address can be copied instead. Hidden until the clipboard is usable.
+for (const btn of document.querySelectorAll("[data-copy]")) {
+  if (!navigator.clipboard) continue;
+  btn.hidden = false;
+  btn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy);
+      btn.textContent = "Copied";
+    } catch {
+      // Clipboard refused: select the address so it can be copied by hand.
+      getSelection().selectAllChildren(btn.previousElementSibling);
+      btn.textContent = "Selected";
+    }
+    setTimeout(() => { btn.textContent = "Copy"; }, 2000);
+  });
+}
