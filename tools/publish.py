@@ -8,7 +8,9 @@ Makes metadata-free web copies in img/ of each export in photos/source/
 photo, about, licensing and contact pages, assets/photos.css,
 sitemap.xml and robots.txt, and an Instagram kit in instagram/ for each
 new or updated photo. The app pages
-(/apps/, /philatally/, /stampalbum-pro/) are hand-written and never touched.
+(/apps/, /philatally/, /stampalbum-pro/, /birdtally/) are hand-written: the
+only change made to them is the ?v= on their /assets/ and /img/ links
+(see versions.py), so visitors get changed files without a hard refresh.
 """
 import json
 import re
@@ -20,6 +22,7 @@ from pathlib import Path
 import instagram
 import seo
 import sitemap
+import versions
 from images import credit_exif, encode, outputs, picture
 from render import (LICENSE_FORM, PRINT_FORM, collection_cards, enquire_href, fill, follow_link,
                     grid, identity, licensable, page)
@@ -242,6 +245,8 @@ def build():
     build_404(d)
     sitemap.build(ROOT, d["photos"])
     write_kits(d)
+    stamped = versions.stamp_site(ROOT)
+    print(f"cache-busting: updated ?v= on {stamped} pages")
     print(f"built {len(d['photos'])} photos in {len(d['collections'])} collections")
 
 
