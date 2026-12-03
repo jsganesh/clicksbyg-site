@@ -95,6 +95,10 @@ main.wrap { padding-top: 3rem; padding-bottom: 4rem; }
 .phone-shots figure { margin: 0; }
 .phone-shots .shot { margin: 0 0 0.5rem; border-radius: 18px; width: 100%; height: auto; display: block; }
 .phone-shots figcaption { margin: 0; }
+/* The iPad shot is 3:4; capped so it stays about as tall as the phone row. */
+.tablet-shot { margin: 2rem 0; max-width: 420px; }
+.tablet-shot .shot { margin: 0 0 0.5rem; width: 100%; height: auto; display: block; }
+.tablet-shot figcaption { margin: 0; }
 .launch-video { display: block; width: 100%; max-width: 280px; height: auto; margin: 2rem 0; border-radius: 18px; background: #000; }
 
 .links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; padding: 0; list-style: none; }
