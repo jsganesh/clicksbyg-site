@@ -68,6 +68,28 @@ The PhilaTally privacy and support text is copied from the
 `philatally-privacy` repo, which the app still links to. Change both until
 the app links point here.
 
+## How updates reach visitors (cache-busting)
+
+GitHub Pages serves every file with `Cache-Control: max-age=600` and doesn't
+let the site change it, so browsers and GitHub's CDN may reuse a copy for up
+to 10 minutes. To keep a changed page from showing with an old stylesheet,
+script, screenshot or video, every `/assets/` and `/img/` link carries
+`?v=<hash of the file>`, for example `/assets/site.css?v=dab0d43721`.
+When a file changes its hash changes, so the browser fetches it fresh.
+
+- `publish.py` writes the `?v=` on every page, generated and hand-written,
+  as its last step (`tools/versions.py`). It touches nothing else in the app pages.
+- `check_site.py` fails if any link's `?v=` is missing or out of date.
+- When you edit an app page or a file in `assets/`, write links without a
+  `?v=` (or leave the old one), then run `publish.py` and `check_site.py`.
+  If the photo sources aren't on hand, `cd tools && uv run python -c
+  "import versions, pathlib; versions.stamp_site(pathlib.Path('..').resolve())"`
+  stamps the pages without rebuilding photos.
+- The HTML itself still has the 10-minute cache, which GitHub Pages fixes for
+  every site. Within 10 minutes of a push a visitor may see the previous page,
+  but a normal reload after that shows the new one, with matching files.
+  No hard refresh is needed.
+
 ## Preview
 
     python3 -m http.server 8765 --bind 127.0.0.1

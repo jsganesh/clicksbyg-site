@@ -13,7 +13,9 @@ node tools/swipe_test.js assets/gallery.js   # only when gallery.js changes
 uv run tools/instagram_test.py           # only when instagram.py changes
 python3 -m http.server 8765 --bind 127.0.0.1 # preview (launch config "site")
 ```
-Run `publish.py` then `check_site.py` before every commit that touches photos.
+Run `publish.py` then `check_site.py` before every commit that touches photos,
+`assets/` or a page's asset links: publish adds the `?v=<hash>` cache-busting to
+every `/assets/` and `/img/` link (see README, "How updates reach visitors").
 
 ## Rules
 - Generated files (`index.html`, `collections/`, `photo/`, `img/`, `sitemap.xml`,

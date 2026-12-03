@@ -5,7 +5,8 @@
    applies camera rotation and never upscales, tested on a synthetic export in a temp folder.
 2. Every internal link and image on every page resolves to a file, and every
    generated page carries the CSP and no inline styles (which the CSP blocks).
-3. Photo arrows lead to the same photos as the pager below them.
+3. Every /assets/ and /img/ link carries the current ?v= (run publish.py to fix).
+4. Photo arrows lead to the same photos as the pager below them.
 """
 import html
 import json
@@ -18,6 +19,7 @@ from PIL import Image
 
 from images import COPYRIGHT, WIDTHS, credit_exif, encode, outputs
 import seo
+from versions import Versions
 from publish import FOCUS, HANDLE, visible_collections
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -86,8 +88,11 @@ def resolves(url):
 
 
 def check_pages():
+    versions = Versions(ROOT)
     for path in site_pages():
         text, rel = path.read_text(), path.relative_to(ROOT)
+        for link in versions.stale(text):
+            check(False, f"{rel}: {link} has no current ?v= (run publish.py)")
         for url in re.findall(r'(?:href|src|srcset)="(/[^"]*)"', text):
             for part in url.split(", "):
                 link = part.split(" ")[0]

@@ -5,3 +5,5 @@ photos/source/
 instagram/
 # Local Python environment (uv venv).
 .venv/
+# Python bytecode from running the tools.
+__pycache__/
