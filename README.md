@@ -62,11 +62,11 @@ email `site.contact_email`, or go to `/licensing/` if no email is set.
 - `/apps/`: list of apps
 - `/philatally/`: PhilaTally overview, `support/` and `privacy/`
 - `/stampalbum-pro/`: StampAlbum Pro overview, downloads, privacy and support
+- `/birdtally/`: BirdTally overview, `support/` and `privacy/`
 
 These URLs are linked from the App Store and must not move.
-The PhilaTally privacy and support text is copied from the
-`philatally-privacy` repo, which the app still links to. Change both until
-the app links point here.
+The app links to the PhilaTally privacy and support pages here. The older
+copies in the `philatally-privacy` repo are still online.
 
 ## How updates reach visitors (cache-busting)
 
