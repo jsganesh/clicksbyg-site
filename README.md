@@ -65,8 +65,9 @@ email `site.contact_email`, or go to `/licensing/` if no email is set.
 - `/birdtally/`: BirdTally overview, `support/` and `privacy/`
 
 These URLs are linked from the App Store and must not move.
-The app links to the PhilaTally privacy and support pages here. The older
-copies in the `philatally-privacy` repo are still online.
+The app links to the PhilaTally privacy and support pages here. The old
+pages in the `philatally-privacy` repo redirect here, for builds that shipped
+with those links.
 
 ## How updates reach visitors (cache-busting)
 
