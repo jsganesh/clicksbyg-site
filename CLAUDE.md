@@ -29,8 +29,8 @@ every `/assets/` and `/img/` link (see README, "How updates reach visitors").
 - App pages (`apps/`, `philatally/`, `stampalbum-pro/`, `birdtally/`) are hand-written.
   Their URLs are linked from the App Store and must not move. Each app's privacy and
   support links stay on that app's own pages.
-- PhilaTally privacy/support text is duplicated in the `philatally-privacy` repo.
-  Change both.
+- The old PhilaTally pages in the `philatally-privacy` repo only redirect here (kept
+  for builds shipped before 22 Nov 2026). Change the text here only.
 - `robots.txt` blocks AI-training crawlers on purpose (licensing terms).
 
 ## Outside the repo
