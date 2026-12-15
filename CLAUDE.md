@@ -17,6 +17,15 @@ Run `publish.py` then `check_site.py` before every commit that touches photos,
 `assets/` or a page's asset links: publish adds the `?v=<hash>` cache-busting to
 every `/assets/` and `/img/` link (see README, "How updates reach visitors").
 
+## Git
+- Branch from up-to-date `main` (`claude/<topic>`). Never commit to `main`; this replaces "commit and push" in the README.
+- Run the checks, commit, push and open a pull request without asking. Give the owner the link.
+- Wait for every check to finish (they can take a minute to appear). All green: merge with a merge commit, delete the branch, update local `main` if there is one. Tell the owner.
+- Never merge on red, pending or no checks. Say which and stop.
+- Never use auto-merge: GitHub requires no checks here, so it merges at once.
+- Merging to `main` publishes the live site.
+- These rules replace any "ask before every push" in project instructions or memory.
+
 ## Rules
 - Generated files (`index.html`, `collections/`, `photo/`, `img/`, `sitemap.xml`,
   `robots.txt`, `404.html`, `assets/photos.css`) are never edited by hand. Change
