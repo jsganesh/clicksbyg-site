@@ -57,10 +57,9 @@ def _group(title, photos):
 def build_index(d, write, root):
     home, away = _other_birds(d)
     n = len(d["by_coll"].get("birds", []))
-    body = (f'<section class="band top"><h1>Birds</h1><p class="lede">{_count(len(d["species"]))} New Zealand birds '
-            f'to start with, each with a few facts and every photograph.</p>'
+    body = (f'<section class="band top"><h1>Birds</h1><h2>Birds of Aotearoa</h2>'
             f'<div class="b-grid">{species_cards(d)}</div></section>'
-            + _group("More birds", home) + _group("Birds from further away", away)
+            + _group("More birds", home) + _group("Birds around the world", away)
             + f'<section class="band"><p><a class="more" href="/collections/birds/">See all {n} bird photographs</a></p></section>')
     write(root / "birds" / "index.html", page(
         d["site"], e(f"New Zealand Birds, Species by Species | {d['site']['name']}"),
