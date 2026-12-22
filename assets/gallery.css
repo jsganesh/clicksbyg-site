@@ -97,7 +97,7 @@ h2 { font-size: clamp(1.75rem, 3.1vw, 2.6rem); line-height: 1.14; margin: 0 0 0.
   display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 18px 48px;
   padding: clamp(18px, 2.2vw, 30px) var(--gutter) 0; max-width: calc(1328px + 2 * var(--gutter)); margin: 0 auto;
 }
-.hero-foot h1 { flex: 1 1 320px; max-width: 13em; margin: 0; font-size: clamp(2.05rem, 4.6vw, 4rem); text-wrap: wrap; }
+.hero-foot h1 { flex: 1 1 320px; max-width: 16em; margin: 0; font-size: clamp(2.05rem, 4.6vw, 4rem); text-wrap: balance; }
 .hero-nav { display: flex; align-items: center; gap: 14px; }
 .hero-nav p { margin: 0; min-width: 150px; font-size: 1rem; line-height: 1.45; }
 .hero-nav b, .hero-nav span { display: block; }
