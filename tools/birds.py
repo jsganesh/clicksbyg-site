@@ -8,6 +8,18 @@ from render import fill, page, shot, short_name
 
 CARD_SIZES = "(max-width: 700px) 46vw, 31vw"
 WIDE_SIZES = "(max-width: 900px) 100vw, 60vw"
+DOC = "https://www.doc.govt.nz"
+DOC_VOLUNTEER = DOC + "/get-involved/volunteer/"
+# Links only. Nothing here should suggest that DOC endorses the site.
+HELP = f'''<section class="band sp-text">
+<h2>Helping these birds</h2>
+<div><p>Many of New Zealand’s birds need help to survive. The Department of Conservation (DOC) leads much of that work, and explains it on its own site.</p>
+<ul>
+<li><a href="{DOC}/our-work/protecting-species/">See DOC’s programmes for native species</a></li>
+<li><a href="{DOC}/nature/conservation-status/threatened-birds/">Find out which birds are most at risk</a></li>
+<li><a href="{DOC_VOLUNTEER}">Find a way to volunteer</a></li>
+</ul></div>
+</section>'''
 
 
 def members(photos, s):
@@ -62,7 +74,7 @@ def build_index(d, write, root):
             f'<div class="b-grid">{species_cards(d)}</div></section>'
             + _group("Rare and Uncommon Birds of Aotearoa New Zealand", rare)
             + _group("Common Birds of Aotearoa New Zealand", common) + _group("Birds around the world", away)
-            + f'<section class="band"><p><a class="more" href="/collections/birds/">See all {n} bird photographs</a></p></section>')
+            + f'<section class="band"><p><a class="more" href="/collections/birds/">See all {n} bird photographs</a></p></section>' + HELP)
     write(root / "birds" / "index.html", page(
         d["site"], e(f"New Zealand Birds, Species by Species | {d['site']['name']}"),
         seo.clip("Photographs and facts for New Zealand birds: "
@@ -88,11 +100,19 @@ def build_species(d, write, root):
             source=f'<a href="{e(s["source"]["url"])}">{e(s["source"]["name"])}</a>',
             text="".join(f"<p>{e(t)}</p>" for t in s["text"]), heading=heading,
             photos="".join(shot(p, p.get("date", ""), WIDE_SIZES) for p in shown),
-            notes=_note_links(d, s), next_slug=after["slug"], next_name=e(after["name"]))
+            notes=_help_line(s) + _note_links(d, s), next_slug=after["slug"], next_name=e(after["name"]))
         write(root / "birds" / s["slug"] / "index.html", page(
             d["site"], e(f"{s['name']} ({s['also'].split(',')[0]}) Photos and Facts | {d['site']['name']}"),
             seo.clip(f"{s['name']}, {s['also'].split(',')[0].lower()} ({s['latin']}). {s['text'][0]}"),
             body, current="/birds/", url=f"/birds/{s['slug']}/", og_image=f"/img/{cover['slug']}-1280.jpg"))
+
+
+def _help_line(s):
+    """A way to help, on the pages of birds whose status starts with "Threatened"."""
+    if not s["facts"].get("Status", "").startswith("Threatened"):
+        return ""
+    return ('<p>Want to help birds like this one? The Department of Conservation lists '
+            f'<a href="{DOC_VOLUNTEER}">ways to volunteer around the country</a>.</p>')
 
 
 def _note_links(d, s):
