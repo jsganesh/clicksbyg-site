@@ -20,6 +20,15 @@
       "United States",
       "USA",
       "Denmark"
+    ],
+    "rare_birds": [
+      "Banded dotterel",
+      "Salvin's albatross",
+      "Caspian tern",
+      "Royal spoonbill",
+      "Little black shag",
+      "Australian coot",
+      "Hoary-headed grebe"
     ]
   },
   "home": {
