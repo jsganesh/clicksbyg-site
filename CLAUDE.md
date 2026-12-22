@@ -41,6 +41,8 @@ every `/assets/` and `/img/` link (see README, "How updates reach visitors").
   support links stay on that app's own pages.
 - The old PhilaTally pages in the `philatally-privacy` repo only redirect here (kept
   for builds shipped before 22 Nov 2026). Change the text here only.
+- Visitor counts (Cloudflare, `site.cloudflare_analytics`) go on generated pages only. Never add them
+  to the app pages: the apps promise no analytics.
 - `robots.txt` blocks AI-training crawlers on purpose (licensing terms).
 
 ## Outside the repo

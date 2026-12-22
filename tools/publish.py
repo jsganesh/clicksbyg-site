@@ -216,8 +216,12 @@ def build_photo(d, p, coll_titles):
 
 def build_about(site):
     paras = "".join(f"<p>{e(t)}</p>" for t in site.get("about", []))
+    counts = ('<h2>Privacy</h2><p>The photography pages use <a href="https://www.cloudflare.com/web-analytics/">Cloudflare '
+              'Web Analytics</a> to count visits. It sets no cookies and does not identify you. It shows totals only, '
+              'such as which pages are popular and which countries visitors come from.</p>'
+              if site.get("cloudflare_analytics") else "")
     body = (f'<section class="band top prose-g"><h1>About</h1>{paras}'
-            f'<p><a class="g-btn" href="/licensing/">Prints and licensing</a></p></section>{follow_band(site)}')
+            f'<p><a class="g-btn" href="/licensing/">Prints and licensing</a></p>{counts}</section>{follow_band(site)}')
     write(ROOT / "about" / "index.html", page(
         site, e(f"About {site['name']}, Photographer in {site['based_in']}"),
         seo.clip(" ".join(site.get("about", [])[:1]) or site["description"]),
