@@ -60,8 +60,8 @@ def build_index(d, write, root):
     n = len(d["by_coll"].get("birds", []))
     body = (f'<section class="band top"><h1>Birds</h1><h2>Birds of Aotearoa</h2>'
             f'<div class="b-grid">{species_cards(d)}</div></section>'
-            + _group("Rare and Uncommon Birds of New Zealand (Aotearoa)", rare)
-            + _group("Common Birds of New Zealand (Aotearoa)", common) + _group("Birds around the world", away)
+            + _group("Rare and Uncommon Birds of Aotearoa New Zealand", rare)
+            + _group("Common Birds of Aotearoa New Zealand", common) + _group("Birds around the world", away)
             + f'<section class="band"><p><a class="more" href="/collections/birds/">See all {n} bird photographs</a></p></section>')
     write(root / "birds" / "index.html", page(
         d["site"], e(f"New Zealand Birds, Species by Species | {d['site']['name']}"),
