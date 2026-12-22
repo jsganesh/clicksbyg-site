@@ -6,7 +6,14 @@ the photo pages are generated locally and committed.
 
 ## Photo pages (generated)
 
-- `/`: home, with hero, collections and recent work
+- `/`: home. The slideshow, favourites and species row are the slug lists under
+  `home` in `photos/site.json`
+- `/birds/`: every species. `/birds/<slug>/` is a page for each entry in
+  `species`, with facts, their source, and every photo whose `species` contains
+  the entry's `latin` name
+- `/notes/`, `/notes/<slug>/`: field notes, from `notes` (newest first). Each
+  paragraph in `text` follows the photo in the same position in `photos`. With no
+  notes, remove "Field notes" from `NAV` in `tools/render.py`
 - `/collections/`, `/collections/<slug>/`, `/photo/<slug>/`
 - `/about/`, `/licensing/`, `/contact/` (pre-filled licence and print request emails)
 - `img/`: web copies (640/1280/2048 px, WebP + JPEG). Camera metadata and GPS are
@@ -18,6 +25,8 @@ licensing terms; search engines are unaffected.
 
 Photo pages also carry schema.org licensing data, so Google Images can show
 them as licensable with a link to `/contact/`.
+- `assets/gallery.css`: the look. Light pages, and a dark page for a single photo.
+  The fonts in `assets/fonts/` are free to use (SIL Open Font License)
 - `assets/photos.css`: per-photo aspect ratio and placeholder colour
 
 Page titles and descriptions come from `tools/seo.py`: species, place and
@@ -41,8 +50,7 @@ Don't edit these by hand. Change `photos/site.json` or the HTML in
 2. Add an entry to `photos/site.json` (`slug`, `file`, `title`, `collection`,
    `alt`, optional `caption`, `species`, `place`, `date`, `camera`, `lens`,
    `settings`, `print_url`, `license_url`, and `focus`: the subject's position
-   as `"x% y%"` so crops keep it in frame). Order in the list is the order on the site;
-   the first `"featured": true` photo is the home-page hero.
+   as `"x% y%"` so crops keep it in frame). Order in the list is the order on the site.
 3. Run `uv run tools/publish.py` (needs Pillow: once, `uv venv && uv pip install -r requirements.txt`).
 4. Run `uv run tools/check_site.py`: it checks metadata is stripped and
    every link and image resolves.
@@ -83,9 +91,8 @@ When a file changes its hash changes, so the browser fetches it fresh.
 - `check_site.py` fails if any link's `?v=` is missing or out of date.
 - When you edit an app page or a file in `assets/`, write links without a
   `?v=` (or leave the old one), then run `publish.py` and `check_site.py`.
-  If the photo sources aren't on hand, `cd tools && uv run python -c
-  "import versions, pathlib; versions.stamp_site(pathlib.Path('..').resolve())"`
-  stamps the pages without rebuilding photos.
+  If the photo sources aren't on hand, `uv run tools/publish.py --pages-only`
+  rebuilds and stamps every page from the web copies already in `img/`.
 - The HTML itself still has the 10-minute cache, which GitHub Pages fixes for
   every site. Within 10 minutes of a push a visitor may see the previous page,
   but a normal reload after that shows the new one, with matching files.

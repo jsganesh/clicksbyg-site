@@ -23,7 +23,7 @@ from versions import Versions
 from publish import FOCUS, HANDLE, visible_collections
 
 ROOT = Path(__file__).resolve().parent.parent
-GENERATED = ("index.html", "404.html", "about", "collections", "licensing", "contact", "photo")
+GENERATED = ("index.html", "404.html", "about", "birds", "collections", "notes", "licensing", "contact", "photo")
 SKIP_DIRS = {".git", ".claude", "tools", "photos", "node_modules"}
 failures = []
 

@@ -8,6 +8,7 @@ generated locally and committed. `README.md` has the full workflow; read it firs
 ```sh
 uv venv && uv pip install -r requirements.txt  # .venv with pinned Pillow (Python from .python-version)
 uv run tools/publish.py                  # regenerate photo pages, img/, sitemap, robots, 404
+uv run tools/publish.py --pages-only     # the same without the photo originals (cloud sessions)
 uv run tools/check_site.py               # metadata stripped, every link and image resolves
 node tools/swipe_test.js assets/gallery.js   # only when gallery.js changes
 uv run tools/instagram_test.py           # only when instagram.py changes
@@ -27,7 +28,7 @@ every `/assets/` and `/img/` link (see README, "How updates reach visitors").
 - These rules replace any "ask before every push" in project instructions or memory.
 
 ## Rules
-- Generated files (`index.html`, `collections/`, `photo/`, `img/`, `sitemap.xml`,
+- Generated files (`index.html`, `birds/`, `notes/`, `collections/`, `photo/`, `img/`, `sitemap.xml`,
   `robots.txt`, `404.html`, `assets/photos.css`) are never edited by hand. Change
   `photos/site.json` or `tools/templates/`, then run `publish.py`.
 - Titles and descriptions come from `tools/seo.py` and each photo's `species`, `place`,
