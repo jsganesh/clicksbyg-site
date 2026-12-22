@@ -712,7 +712,8 @@
       "date": "October 2026",
       "camera": "Sony α6700",
       "lens": "Sony FE 200–600mm F5.6–6.3 G OSS",
-      "settings": "493mm · f/6.3 · 1/1250s · ISO 125"
+      "settings": "493mm · f/6.3 · 1/1250s · ISO 125",
+      "focus": "50% 22%"
     },
     {
       "slug": "white-fronted-tern-resting",
@@ -1170,7 +1171,8 @@
       "date": "April 2025",
       "camera": "Sony α6700",
       "lens": "Sony FE 200–600mm F5.6–6.3 G OSS",
-      "settings": "600mm · f/6.3 · 1/2000s · ISO 1250"
+      "settings": "600mm · f/6.3 · 1/2000s · ISO 1250",
+      "focus": "50% 22%"
     },
     {
       "slug": "kereru-in-the-willow",
