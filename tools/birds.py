@@ -36,15 +36,16 @@ def species_cards(d, slugs=None):
 
 
 def _other_birds(d):
-    """One photo for each species without its own page, home birds then travel ones."""
-    home, away, seen = [], [], set()
+    """One photo for each species without its own page: rare, common, then abroad."""
+    rare_names = d["site"].get("rare_birds", [])
+    rare, common, away, seen = [], [], [], set()
     for p in d["by_coll"].get("birds", []):
         if p.get("page") or seo.subject(p) in seen:
             continue
         seen.add(seo.subject(p))
         abroad = any(t in p.get("place", "") for t in d["site"].get("travel_places", []))
-        (away if abroad else home).append(p)
-    return home, away
+        (away if abroad else rare if seo.subject(p) in rare_names else common).append(p)
+    return rare, common, away
 
 
 def _group(title, photos):
@@ -55,11 +56,12 @@ def _group(title, photos):
 
 
 def build_index(d, write, root):
-    home, away = _other_birds(d)
+    rare, common, away = _other_birds(d)
     n = len(d["by_coll"].get("birds", []))
     body = (f'<section class="band top"><h1>Birds</h1><h2>Birds of Aotearoa</h2>'
             f'<div class="b-grid">{species_cards(d)}</div></section>'
-            + _group("More birds", home) + _group("Birds around the world", away)
+            + _group("Rare Birds of New Zealand (Aotearoa)", rare)
+            + _group("Common Birds of New Zealand (Aotearoa)", common) + _group("Birds around the world", away)
             + f'<section class="band"><p><a class="more" href="/collections/birds/">See all {n} bird photographs</a></p></section>')
     write(root / "birds" / "index.html", page(
         d["site"], e(f"New Zealand Birds, Species by Species | {d['site']['name']}"),
