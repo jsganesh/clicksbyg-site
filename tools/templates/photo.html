@@ -2,19 +2,18 @@
     <figure class="photo p-$slug">
       <div class="photo-frame">$picture$arrows</div>
     </figure>
-    <section class="photo-info">
+    <section class="band photo-info">
       <div class="photo-text">
-        <p class="crumb"><a href="/collections/$collection/">$collection_title</a></p>
         <h1>$title</h1>
         $caption
+        <p>$onward</p>
+      </div>
+      <div>
         <dl class="exif">$exif</dl>
         $gear
-      </div>
-      <div class="photo-buy">
-        <a class="g-btn" href="$print_href">Buy a print</a>
-        <a class="g-btn ghost" href="$license_href">License this image</a>
-        <p class="note">Archival prints in several sizes. Licences for web,
-        print and commercial use. <a href="/licensing/">Details</a></p>
+        <p class="note">Like this one? <a href="$print_href">$print_label</a> or
+        <a href="$license_href">license the image</a>. <a href="/licensing/">How it works</a></p>
       </div>
     </section>
-    <nav class="pager" aria-label="More in this collection">$pager</nav>
+    $related
+    <nav class="band pager" aria-label="More in this collection">$pager</nav>

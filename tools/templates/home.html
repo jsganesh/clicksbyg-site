@@ -1,34 +1,22 @@
 
-    <section class="hero p-$slug">
-      $hero_picture
-      <div class="hero-text">
+    <section class="hero" aria-label="Featured photographs">
+      <div class="slides">$slides</div>
+      <div class="hero-foot">
         <h1>$tagline</h1>
-        <p><a class="g-btn" href="/collections/">See the collections</a>
-        <a class="g-btn ghost" href="/licensing/">Prints &amp; licensing</a></p>
+        <div class="hero-nav" hidden>
+          <p aria-live="polite"><b data-title></b><span data-bird></span></p>
+          <button type="button" data-step="-1" aria-label="Previous photograph"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M11.5 3 5.5 9l6 6"/></svg></button>
+          <button type="button" data-step="1" aria-label="Next photograph"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="m6.5 3 6 6-6 6"/></svg></button>
+        </div>
       </div>
-      <a class="hero-credit" href="/photo/$slug/">$hero_title</a>
+    </section>
+    $feature
+    <section class="band">
+      <h2>Favourites</h2>
+      <div class="favs">$favourites</div>
     </section>
     <section class="band">
-      <h2 class="eyebrow">Collections</h2>
-      $cards
+      <div class="row-head"><h2>Meet the birds</h2><a class="more" href="/birds/">See every species</a></div>
+      <div class="b-row" tabindex="0" role="group" aria-label="Species">$species</div>
     </section>
-    <section class="band">
-      <h2 class="eyebrow">Recent work</h2>
-      $grid
-      $follow
-    </section>
-    <section class="band offer">
-      <div>
-        <h2>Bring one home</h2>
-        <p>Every photograph is available as an archival fine-art print,
-        or licensed for editorial and commercial use.</p>
-      </div>
-      <a class="g-btn" href="/licensing/">How it works</a>
-    </section>
-    <section class="band apps-strip">
-      <p>Also by $name: <a href="/birdtally/">BirdTally</a>, an offline
-      bird notebook for photographers. And for stamp collectors,
-      <a href="/philatally/">PhilaTally</a>, now on the App Store for iPhone
-      and iPad, and
-      <a href="/stampalbum-pro/">StampAlbum Pro</a> for Mac.</p>
-    </section>
+    $follow

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-NZ">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,28 +23,21 @@
 <body class="gallery $body_class">
   <a class="skip" href="#main">Skip to content</a>
   <header class="g-header">
-    <a class="g-brand" href="/">$name</a>
-    <nav>$links</nav>
+    <a class="g-brand" href="/"><img src="/assets/logo-$logo.png" width="400" height="102" alt="$name"></a>
+    <nav aria-label="Main">$links</nav>
   </header>
   <main id="main">
 $body
   </main>
   <footer class="g-footer">
-    <div class="g-footer-in">
-      <p>© $span $name. All photographs are copyright and may not be
-      used without a licence.</p>
-      <p class="g-footer-links">
-        <a href="/licensing/">Prints &amp; licensing</a>
-        <a href="/about/">About</a>
-        <a href="/contact/">Contact</a>
-        $insta
-        <span class="sep">Apps:</span>
-        <a href="/birdtally/">BirdTally</a>
-        <span class="sep">Also for stamp collectors:</span>
-        <a href="/philatally/">PhilaTally</a>
-        <a href="/stampalbum-pro/">StampAlbum Pro</a>
-      </p>
-    </div>
+    <p class="g-footer-links">
+      <a href="/collections/">Other work</a>
+      <a href="/licensing/">Prints and licensing</a>
+      <a href="/contact/">Contact</a>
+      $insta
+      <a href="/apps/">Apps by G</a>
+    </p>
+    <p>© $span $name. Please ask before using a photograph.</p>
   </footer>
 </body>
 </html>

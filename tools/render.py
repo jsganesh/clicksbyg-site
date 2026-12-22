@@ -9,8 +9,7 @@ from urllib.parse import quote
 from images import picture
 
 TEMPLATES = Path(__file__).resolve().parent / "templates"
-NAV = (("/collections/", "Collections"), ("/about/", "About"),
-       ("/licensing/", "Prints &amp; licensing"), ("/contact/", "Contact"), ("/apps/", "Apps"))
+NAV = (("/birds/", "Birds"), ("/notes/", "Field notes"), ("/about/", "About"))
 # GitHub Pages can't send headers, so the policy rides in a meta tag.
 CSP = ("default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; "
        "object-src 'none'; base-uri 'self'; form-action 'self'")
@@ -28,7 +27,7 @@ def page(site, title, desc, body, current="", og_image=None, body_class="", url=
     insta = f'<a href="{instagram_url(site)}" rel="me">Instagram</a>' if site.get("instagram") else ""
     canonical = f'<link rel="canonical" href="https://clicksbyg.com{url}">' if url else ""
     return fill("base.html", csp=CSP, title=title, desc=e(desc), canonical=canonical, og=og,
-                body_class=body_class, name=e(site["name"]), links=links, body=body,
+                body_class=body_class, logo="white" if body_class == "photo-page" else "ink", name=e(site["name"]), links=links, body=body,
                 span=_years(site["copyright_start"]), insta=insta, head=head)
 
 
@@ -36,11 +35,26 @@ def instagram_url(site):
     return f"https://www.instagram.com/{site['instagram']}/"
 
 
-def follow_link(site):
+def follow_band(site):
     if not site.get("instagram"):
         return ""
-    return (f'<p class="follow"><a href="{instagram_url(site)}" rel="me">More on Instagram '
-            f'<span>@{e(site["instagram"])}</span> →</a></p>')
+    return ('<section class="follow"><div><h2>See new birds first</h2>'
+            "<p>The newest photographs go up on Instagram.</p></div>"
+            f'<a class="g-btn" href="{instagram_url(site)}" rel="me">Follow @{e(site["instagram"])}</a></section>')
+
+
+def short_name(p):
+    """What to call the subject under a photo: its page's name, else the common name, else the place."""
+    if p.get("page"):
+        return p["page"]["name"]
+    return p.get("species", "").split(" (")[0] or p.get("place", "").split(",")[0]
+
+
+def shot(p, note, sizes, cls=""):
+    """A photo with its title and a short note underneath."""
+    note = f'<span class="s-note">{e(note)}</span>' if note else ""
+    return (f'<a class="shot {cls} p-{p["slug"]}" href="/photo/{p["slug"]}/">{picture(p, sizes)}'
+            f'<span class="s-cap"><b>{e(p["title"])}</b>{note}</span></a>')
 
 
 def _years(start):

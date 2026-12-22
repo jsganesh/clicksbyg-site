@@ -2,10 +2,11 @@
 """Build the photo side of clicksbyg.com from photos/site.json.
 
     uv run tools/publish.py
+    uv run tools/publish.py --pages-only   # rebuild pages without the photo sources
 
 Makes metadata-free web copies in img/ of each export in photos/source/
-(only when the export is newer), then regenerates the home, collection,
-photo, about, licensing and contact pages, assets/photos.css,
+(only when the export is newer), then regenerates the home, bird, field
+note, collection, photo, about, licensing and contact pages, assets/photos.css,
 sitemap.xml and robots.txt, and an Instagram kit in instagram/ for each
 new or updated photo. The app pages
 (/apps/, /philatally/, /stampalbum-pro/, /birdtally/) are hand-written: the
@@ -19,13 +20,16 @@ import sys
 from html import escape as e
 from pathlib import Path
 
+from PIL import Image
+
+import birds
 import instagram
 import seo
 import sitemap
 import versions
 from images import credit_exif, encode, outputs, picture
-from render import (LICENSE_FORM, PRINT_FORM, collection_cards, enquire_href, fill, follow_link,
-                    grid, identity, licensable, page)
+from render import (LICENSE_FORM, PRINT_FORM, collection_cards, enquire_href, fill, follow_band,
+                    grid, identity, licensable, page, short_name, shot)
 
 ROOT = Path(__file__).resolve().parent.parent
 FOCUS = re.compile(r"(100|\d{1,2})% (100|\d{1,2})%")
@@ -37,7 +41,18 @@ def write(path, text):
     path.write_text(text)
 
 
-def load():
+def measure(p):
+    """Size and average colour from the existing web copy, for --pages-only."""
+    copy = ROOT / "img" / f"{p['slug']}-2048.jpg"
+    if not copy.exists():
+        sys.exit(f"--pages-only needs {copy.relative_to(ROOT)}: run without it to make the web copies")
+    with Image.open(copy) as im:
+        w, h = im.size
+        avg = im.convert("RGB").resize((1, 1), Image.LANCZOS).getpixel((0, 0))
+    p.update(w=w, h=h, ar=round(w / h, 4), bg="#%02x%02x%02x" % avg)
+
+
+def load(pages_only=False):
     data = json.loads((ROOT / "photos" / "site.json").read_text())
     handle = data["site"].get("instagram", "")
     if handle and not HANDLE.fullmatch(handle):
@@ -46,17 +61,21 @@ def load():
     data["fresh"] = []
     for p in data["photos"]:
         src = ROOT / "photos" / "source" / p["file"]
-        if not src.exists():
+        if not pages_only and not src.exists():
             sys.exit(f"missing source image: {src}")
         # focus is written into CSS, so only "x% y%" gets through.
         if not FOCUS.fullmatch(p.setdefault("focus", "50% 50%")):
             sys.exit(f"{p['slug']}: focus must look like \"60% 40%\", got {p['focus']!r}")
-        if encode(p, src, ROOT / "img", exif):
+        if pages_only:
+            measure(p)
+        elif encode(p, src, ROOT / "img", exif):
             data["fresh"].append((p, src))
     data["by_slug"] = {p["slug"]: p for p in data["photos"]}
     data["by_coll"] = {c["slug"]: [p for p in data["photos"] if p["collection"] == c["slug"]]
                        for c in data["collections"]}
     data["collections"] = visible_collections(data)
+    data.setdefault("notes", [])
+    birds.attach(data)
     data["shared"] = seo.shared_subjects(data["photos"])
     return data
 
@@ -97,36 +116,48 @@ def build_css(d):
         for p in d["photos"]))
 
 
+def slide(p, first):
+    return (f'<a class="p-{p["slug"]}" href="/photo/{p["slug"]}/" data-title="{e(p["title"])}" '
+            f'data-bird="{e(short_name(p))}"{"" if first else " hidden"}>'
+            + picture(p, "100vw", loading="eager" if first else "lazy", priority=first) + "</a>")
+
+
 def build_home(d):
-    site, photos = d["site"], d["photos"]
-    hero = next((p for p in photos if p.get("featured")), photos[0])
-    body = fill("home.html", slug=hero["slug"], hero_title=e(hero["title"]),
-                hero_picture=picture(hero, "100vw", cls="hero-img", loading="eager", priority=True),
-                tagline=e(site["tagline"]), name=e(site["name"]), grid=grid(photos[:12]),
-                follow=follow_link(site),
-                cards=collection_cards(d["collections"], d["by_slug"], d["by_coll"]))
+    site, home = d["site"], d["home"]
+    hero = [d["by_slug"][s] for s in home["hero"]]
+    favourites = [d["by_slug"][s] for s in home["favourites"]]
+    feature = f'<section class="band">{birds.note_feature(d, d["notes"][0])}</section>' if d["notes"] else ""
+    body = fill("home.html", slides="".join(slide(p, i == 0) for i, p in enumerate(hero)),
+                tagline=e(site["tagline"]), feature=feature,
+                favourites="".join(shot(p, short_name(p), "(max-width: 700px) 100vw, 60vw") for p in favourites),
+                species=birds.species_cards(d, home["species"]), follow=follow_band(site))
     write(ROOT / "index.html", page(site, e(f"{site['home_title']} | {site['name']}"),
                                     site["description"], body,
-                                    og_image=f"/img/{hero['slug']}-1280.jpg", body_class="home",
-                                    head=identity(site)))
+                                    og_image=f"/img/{hero[0]['slug']}-1280.jpg", body_class="home",
+                                    head=identity(site) + '<script src="/assets/slides.js" defer></script>'))
 
 
 def build_collections(d):
     site = d["site"]
-    cards = collection_cards(d["collections"], d["by_slug"], d["by_coll"])
+    # Birds have their own section, so the overview leads with everything else.
+    others = [c for c in d["collections"] if c["slug"] != "birds"]
+    cards = collection_cards(others, d["by_slug"], d["by_coll"])
     write(ROOT / "collections" / "index.html", page(
         site, e(f"Photography Collections from {site['region']} | {site['name']}"),
         seo.clip(f"Browse photographs from {site['region']} by {site['name']}: "
-                 + ", ".join(c["title"].lower() for c in d["collections"]) + f". {seo.OFFER}"),
-        f'<section class="band top"><h1>Collections</h1>{cards}</section>',
+                 + ", ".join(c["title"].lower() for c in others) + f". {seo.OFFER}"),
+        f'<section class="band top"><h1>Other work</h1><p class="lede">Away from the birds. '
+        f'Looking for those? <a href="/birds/">Start here</a>.</p>{cards}</section>',
         current="/collections/", url="/collections/"))
     for c in d["collections"]:
-        body = (f'<section class="band top"><p class="crumb"><a href="/collections/">Collections</a></p>'
+        back = '<a href="/birds/">Birds by species</a>' if c["slug"] == "birds" else '<a href="/collections/">Other work</a>'
+        body = (f'<section class="band top"><p class="crumb">{back}</p>'
                 f'<h1>{e(c["title"])}</h1><p class="lede">{e(c.get("blurb", ""))}</p>'
                 f'{grid(d["by_coll"][c["slug"]])}</section>')
         write(ROOT / "collections" / c["slug"] / "index.html", page(
             site, e(seo.collection_title(site, c)),
-            seo.collection_desc(site, c, len(d["by_coll"][c["slug"]])), body, current="/collections/",
+            seo.collection_desc(site, c, len(d["by_coll"][c["slug"]])), body,
+            current="/birds/" if c["slug"] == "birds" else "",
             og_image=f"/img/{c['cover']}-1280.jpg", url=f"/collections/{c['slug']}/"))
 
 
@@ -137,8 +168,8 @@ def neighbours(seq, p):
 
 def pager(seq, p):
     prev_p, next_p = neighbours(seq, p)
-    left = f'<a rel="prev" href="/photo/{prev_p["slug"]}/">← {e(prev_p["title"])}</a>' if prev_p else "<span></span>"
-    right = f'<a rel="next" href="/photo/{next_p["slug"]}/">{e(next_p["title"])} →</a>' if next_p else "<span></span>"
+    left = f'<a rel="prev" href="/photo/{prev_p["slug"]}/">Previous: {e(prev_p["title"])}</a>' if prev_p else "<span></span>"
+    right = f'<a rel="next" href="/photo/{next_p["slug"]}/">Next: {e(next_p["title"])}</a>' if next_p else "<span></span>"
     return left + right
 
 
@@ -155,6 +186,12 @@ def details(p, fields):
     return "".join(f"<dt>{k}</dt><dd>{e(p[f])}</dd>" for k, f in fields if p.get(f))
 
 
+def onward(p, coll_titles):
+    if p.get("page"):
+        return f'<a class="more" href="/birds/{p["page"]["slug"]}/">More about {e(p["page"]["name"])}</a>'
+    return f'<a class="more" href="/collections/{p["collection"]}/">{e(coll_titles[p["collection"]])}</a>'
+
+
 def build_photo(d, p, coll_titles):
     site = d["site"]
     exif = details(p, (("Species", "species"), ("Place", "place"), ("Date", "date")))
@@ -165,8 +202,9 @@ def build_photo(d, p, coll_titles):
     body = fill(
         "photo.html", slug=p["slug"], title=e(p["title"]), exif=exif, gear=gear,
         picture=picture(p, "100vw", cls="photo-img", loading="eager", priority=True),
-        collection=p["collection"], collection_title=e(coll_titles[p["collection"]]),
+        onward=onward(p, coll_titles), related=related(d, p),
         caption=f"<p>{e(p['caption'])}</p>" if p.get("caption") else "",
+        print_label="Buy a print" if p.get("print_url") else "Ask about a print",
         print_href=e(p.get("print_url") or enquire_href(site, f"Print: {p['title']}", PRINT_FORM, ref)),
         license_href=e(p.get("license_url") or enquire_href(site, f"Licence: {p['title']}", LICENSE_FORM, ref)),
         pager=pager(d["by_coll"][p["collection"]], p), arrows=photo_arrows(d["by_coll"][p["collection"]], p))
@@ -179,8 +217,7 @@ def build_photo(d, p, coll_titles):
 def build_about(site):
     paras = "".join(f"<p>{e(t)}</p>" for t in site.get("about", []))
     body = (f'<section class="band top prose-g"><h1>About</h1>{paras}'
-            f'{follow_link(site)}'
-            f'<p><a class="g-btn" href="/licensing/">Prints &amp; licensing</a></p></section>')
+            f'<p><a class="g-btn" href="/licensing/">Prints and licensing</a></p></section>{follow_band(site)}')
     write(ROOT / "about" / "index.html", page(
         site, e(f"About {site['name']}, Photographer in {site['based_in']}"),
         seo.clip(" ".join(site.get("about", [])[:1]) or site["description"]),
@@ -212,11 +249,23 @@ def build_404(d):
     body = ('<section class="band top prose-g"><h1>That page has flown off</h1>'
             "<p>The link may be old or mistyped. The photographs are still here.</p>"
             '<p><a class="g-btn" href="/">Back to the gallery</a> '
-            '<a class="g-btn ghost" href="/collections/">See the collections</a></p>'
+            '<a class="g-btn ghost" href="/birds/">Browse the birds</a></p>'
             f'{grid(d["photos"][:6])}</section>')
     write(ROOT / "404.html", page(d["site"], e(f"Page not found | {d['site']['name']}"),
                                   "This page doesn't exist.", body, url=None,
                                   head='<meta name="robots" content="noindex">'))
+
+
+def related(d, p, n=3):
+    """Other photos of the same species first, then the nearest in the collection."""
+    same = [q for q in d["photos"] if q is not p and p.get("species") and q.get("species") == p["species"]]
+    seq = d["by_coll"][p["collection"]]
+    near = sorted((q for q in seq if q is not p and q not in same), key=lambda q: abs(seq.index(q) - seq.index(p)))
+    chosen = (same + near)[:n]
+    if not chosen:
+        return ""
+    shots = "".join(shot(q, short_name(q), "(max-width: 700px) 100vw, 33vw") for q in chosen)
+    return f'<section class="band"><h2>More like this</h2><div class="shots three">{shots}</div></section>'
 
 
 def write_kits(d):
@@ -227,14 +276,17 @@ def write_kits(d):
 
 
 def build():
-    d = load()
+    d = load(pages_only="--pages-only" in sys.argv[1:])
     # These folders are entirely generated; clearing them drops pages for
     # photos or collections that were renamed or removed.
-    for generated in ("collections", "photo"):
+    for generated in ("birds", "collections", "notes", "photo"):
         shutil.rmtree(ROOT / generated, ignore_errors=True)
     prune_images(d["photos"])
     build_css(d)
     build_home(d)
+    birds.build_index(d, write, ROOT)
+    birds.build_species(d, write, ROOT)
+    birds.build_notes(d, write, ROOT)
     build_collections(d)
     titles = {c["slug"]: c["title"] for c in d["collections"]}
     for p in d["photos"]:
