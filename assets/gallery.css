@@ -141,22 +141,21 @@ h2 { font-size: clamp(1.75rem, 3.1vw, 2.6rem); line-height: 1.14; margin: 0 0 0.
 
 /* Species cards */
 .b-card { display: block; min-width: 0; text-decoration: none; }
-.b-card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: var(--focus, 50% 50%); }
+.b-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: var(--focus, 50% 50%); }
 .b-name { display: block; padding-top: 12px; font: 400 1.4rem/1.2 var(--serif); }
 .b-also { display: block; padding-top: 3px; color: var(--muted); font-size: 1rem; line-height: 1.35; }
 .b-card:hover .b-name { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
-.b-grid { display: grid; gap: 28px 18px; grid-template-columns: repeat(2, 1fr); }
-@media (min-width: 700px) { .b-grid { grid-template-columns: repeat(4, 1fr); } }
-@media (min-width: 1000px) { .b-grid { grid-template-columns: repeat(5, 1fr); } }
-.b-row { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 6px; }
-.b-row .b-card { flex: 1 0 180px; scroll-snap-align: start; }
+.b-grid { display: grid; gap: 28px 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 700px) { .b-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px var(--gap); } }
 
 /* Species page */
-.sp-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 40px; padding-top: clamp(20px, 3vw, 44px); padding-bottom: clamp(22px, 3vw, 40px); }
-.sp-head h1 { margin: 0; font-size: clamp(3rem, 10.5vw, 9.5rem); line-height: 0.98; letter-spacing: -0.02em; }
-.sp-head p { margin: 0 0 0.4em; font-size: clamp(1.06rem, 1.5vw, 1.25rem); line-height: 1.45; }
+.sp-head { display: grid; gap: 18px clamp(28px, 4vw, 64px); }
+.sp-head h1 { margin: 0 0 0.25em; font-size: clamp(2.3rem, 4.2vw, 3.6rem); }
+.sp-head p { margin: 0; font-size: 1.12rem; line-height: 1.5; }
 .sp-head i { color: var(--muted); }
-.wide img { width: 100%; height: clamp(250px, 47vw, min(860px, 80svh)); object-fit: cover; object-position: var(--focus, 50% 50%); }
+/* The whole photograph, never cropped */
+.sp-head img { width: 100%; height: auto; aspect-ratio: var(--ar); }
+@media (min-width: 900px) { .sp-head { grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr); align-items: end; } }
 .facts { display: grid; gap: 24px 32px; margin: 0; }
 @media (min-width: 760px) { .facts { grid-template-columns: repeat(3, 1fr); } }
 .facts div { border-top: 2px solid var(--ink); padding-top: 12px; }
@@ -212,7 +211,7 @@ h2 { font-size: clamp(1.75rem, 3.1vw, 2.6rem); line-height: 1.14; margin: 0 0 0.
 @media (hover: none) { .jg-cap { display: none; } }
 
 /* Each photo's average colour holds its place while it loads. */
-.slides img, .feature img, .wide img, .shot img, .b-card img, .c-img img, .jg-item, .photo-img img {
+.slides img, .feature img, .sp-head img, .shot img, .b-card img, .c-img img, .jg-item, .photo-img img {
   background-color: var(--ph, var(--surface));
 }
 

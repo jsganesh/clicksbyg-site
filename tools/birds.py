@@ -6,7 +6,7 @@ import seo
 from images import picture
 from render import fill, page, shot, short_name
 
-CARD_SIZES = "(max-width: 700px) 45vw, 16vw"
+CARD_SIZES = "(max-width: 700px) 46vw, 31vw"
 WIDE_SIZES = "(max-width: 900px) 100vw, 60vw"
 
 
@@ -83,7 +83,7 @@ def build_species(d, write, root):
         heading = "The photograph" if len(shown) == 1 else f"All {_count(len(shown)).lower()} photographs"
         body = fill(
             "species.html", slug=cover["slug"], name=e(s["name"]), also=e(s["also"]), latin=e(s["latin"]),
-            cover=picture(cover, "100vw", loading="eager", priority=True),
+            cover=picture(cover, "(max-width: 900px) 100vw, 62vw", loading="eager", priority=True),
             facts="".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in s["facts"].items()),
             source=f'<a href="{e(s["source"]["url"])}">{e(s["source"]["name"])}</a>',
             text="".join(f"<p>{e(t)}</p>" for t in s["text"]), heading=heading,
