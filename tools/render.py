@@ -11,7 +11,8 @@ from images import picture
 TEMPLATES = Path(__file__).resolve().parent / "templates"
 NAV = (("/birds/", "Birds"), ("/notes/", "Field notes"), ("/about/", "About"))
 # GitHub Pages can't send headers, so the policy rides in a meta tag.
-CSP = ("default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; "
+CSP = ("default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' https://static.cloudflareinsights.com; "
+       "connect-src 'self' https://cloudflareinsights.com; "
        "object-src 'none'; base-uri 'self'; form-action 'self'")
 
 
@@ -28,7 +29,16 @@ def page(site, title, desc, body, current="", og_image=None, body_class="", url=
     canonical = f'<link rel="canonical" href="https://clicksbyg.com{url}">' if url else ""
     return fill("base.html", csp=CSP, title=title, desc=e(desc), canonical=canonical, og=og,
                 body_class=body_class, logo="white" if body_class == "photo-page" else "ink", name=e(site["name"]), links=links, body=body,
-                span=_years(site["copyright_start"]), insta=insta, head=head)
+                span=_years(site["copyright_start"]), insta=insta, head=head, analytics=_analytics(site))
+
+
+def _analytics(site):
+    """Cloudflare's visitor counts (no cookies), on generated pages only. The app pages stay without."""
+    token = site.get("cloudflare_analytics")
+    if not token:
+        return ""
+    return ('<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" '
+            f'data-cf-beacon="{e(json.dumps({"token": token}))}"></script>')
 
 
 def instagram_url(site):
