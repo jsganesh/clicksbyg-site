@@ -113,6 +113,8 @@ def build_css(d):
     # Per-photo values live in a stylesheet so the CSP can forbid inline styles.
     write(ROOT / "assets" / "photos.css", "".join(
         f".p-{p['slug']}{{--ar:{p['ar']};--ph:{p['bg']};--focus:{p['focus']}}}\n"
+        # "whole": too wide for the 3:2 thumbnails, so fit it in rather than clip the bird.
+        + (f".b-card.p-{p['slug']} img,.shot.p-{p['slug']} img{{object-fit:contain;object-position:bottom;background:none}}\n" if p.get("whole") else "")
         for p in d["photos"]))
 
 

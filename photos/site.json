@@ -25,6 +25,7 @@
     "rare_birds": [
       "Banded dotterel",
       "Salvin's albatross",
+      "Northern giant petrel",
       "Caspian tern",
       "Royal spoonbill",
       "Little black shag",
@@ -812,6 +813,22 @@
       "settings": "128mm · f/4 · 1/4000s · ISO 1250",
       "place": "Kaikōura, New Zealand",
       "species": "Northern royal albatross (Diomedea sanfordi)"
+    },
+    {
+      "slug": "northern-giant-petrel-display",
+      "file": "birds/JSG00241_4_DxO.jpg",
+      "title": "Making itself big",
+      "collection": "birds",
+      "alt": "A northern giant petrel on blue-green sea with its wings spread wide and its dark tail fanned, looking past the camera with a pale eye",
+      "caption": "Wings spread, tail raised and fanned: this is how giant petrels warn off rivals around food. Pāngurunguru, the northern giant petrel, is a bold scavenger. The red-brown tip of its bill tells it apart from the southern species.",
+      "species": "Northern giant petrel (Macronectes halli)",
+      "place": "Kaikōura, New Zealand",
+      "date": "October 2025",
+      "camera": "Sony α6700",
+      "lens": "Sony FE 70–200mm F4 Macro G OSS II",
+      "settings": "70mm · f/5.6 · 1/3200s · ISO 6400",
+      "focus": "49% 28%",
+      "whole": true
     },
     {
       "slug": "welcome-swallow-fluffed-up",
