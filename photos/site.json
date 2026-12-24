@@ -26,6 +26,7 @@
       "Banded dotterel",
       "Salvin's albatross",
       "Northern giant petrel",
+      "Cape petrel",
       "Caspian tern",
       "Royal spoonbill",
       "Little black shag",
@@ -827,6 +828,20 @@
       "settings": "128mm · f/4 · 1/4000s · ISO 1250",
       "place": "Kaikōura, New Zealand",
       "species": "Northern royal albatross (Diomedea sanfordi)"
+    },
+    {
+      "slug": "cape-petrel",
+      "file": "birds/JSG00301_1_DxO.jpg",
+      "title": "Chequered traveller",
+      "collection": "birds",
+      "alt": "A Cape petrel with a dark head, black bill and boldly chequered brown and white back swimming on rippled blue-green sea",
+      "caption": "The Cape petrel, karetai hurukoko, wears its chequered pattern like a name tag. Also called the Cape pigeon, it is a familiar follower of ships and gathers around fishing boats, taking krill, small fish and squid from the surface. This one was swimming off Kaikōura.",
+      "species": "Cape petrel (Daption capense)",
+      "place": "Kaikōura, New Zealand",
+      "date": "October 2025",
+      "camera": "Sony α6700",
+      "lens": "Sony FE 70–200mm F4 Macro G OSS II",
+      "settings": "200mm · f/5.6 · 1/5000s · ISO 6400"
     },
     {
       "slug": "northern-giant-petrel-display",
