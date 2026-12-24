@@ -25,6 +25,7 @@
     "rare_birds": [
       "Banded dotterel",
       "Salvin's albatross",
+      "Antipodean albatross",
       "Northern giant petrel",
       "Cape petrel",
       "Caspian tern",
@@ -245,7 +246,7 @@
       "name": "Toroa",
       "also": "Northern royal albatross",
       "latin": "Diomedea sanfordi",
-      "cover": "northern-royal-albatross-on-the-water",
+      "cover": "northern-royal-albatross-in-flight",
       "facts": {
         "Status": "Threatened, nationally vulnerable",
         "Wingspan": "More than three metres",
@@ -816,18 +817,60 @@
       "settings": "70mm · f/5.6 · 1/3200s · ISO 1600"
     },
     {
+      "slug": "antipodean-albatross",
+      "file": "birds/JSG00459_4_DxO.jpg",
+      "title": "Ocean wanderer",
+      "collection": "birds",
+      "alt": "A brown Antipodean albatross with a white face and long pink bill swimming on blue-green sea, seen from the side",
+      "caption": "The Antipodean albatross breeds mainly on New Zealand’s subantarctic islands, and some fly as far as the coast of Chile between seasons. Folded away here are wings that span about three metres. It is classed as Nationally Critical, and this one came in close off Kaikōura.",
+      "species": "Antipodean albatross (Diomedea antipodensis)",
+      "place": "Kaikōura, New Zealand",
+      "date": "October 2025",
+      "camera": "Sony α6700",
+      "lens": "Sony FE 70–200mm F4 Macro G OSS II",
+      "settings": "121mm · f/4 · 1/4000s · ISO 2000"
+    },
+    {
+      "slug": "antipodean-albatross-face-on",
+      "file": "birds/JSG00460_1_DxO.jpg",
+      "title": "Eye to eye",
+      "collection": "birds",
+      "alt": "A brown Antipodean albatross with a white face looking straight at the camera, with a small Cape petrel swimming in front of it",
+      "caption": "An Antipodean albatross looks straight down the lens while a Cape petrel paddles past. The petrel shows the size of the bird behind it, whose wings span about three metres.",
+      "species": "Antipodean albatross (Diomedea antipodensis)",
+      "place": "Kaikōura, New Zealand",
+      "date": "October 2025",
+      "camera": "Sony α6700",
+      "lens": "Sony FE 70–200mm F4 Macro G OSS II",
+      "settings": "193mm · f/4 · 1/4000s · ISO 1600"
+    },
+    {
+      "slug": "antipodean-albatross-and-cape-petrel",
+      "file": "birds/JSG00418_4_DxO.jpg",
+      "title": "Big bird, small bird",
+      "collection": "birds",
+      "alt": "A white Antipodean albatross with a pink bill facing the camera on dark sea, with a black and white Cape petrel swimming behind it",
+      "caption": "Antipodean albatrosses range from dark brown to almost white, and grow paler with age. This pale one, with a wingspan of about three metres, shared the water off Kaikōura with a Cape petrel.",
+      "species": "Antipodean albatross (Diomedea antipodensis)",
+      "place": "Kaikōura, New Zealand",
+      "date": "October 2025",
+      "camera": "Sony α6700",
+      "lens": "Sony FE 70–200mm F4 Macro G OSS II",
+      "settings": "200mm · f/4 · 1/4000s · ISO 1000"
+    },
+    {
       "slug": "northern-royal-albatross-on-the-water",
       "file": "birds/JSG00429_1_DxO.jpg",
-      "title": "Royal visit",
+      "title": "A white giant",
       "collection": "birds",
-      "alt": "A northern royal albatross with a pink bill and a few dark feathers on its back swimming on blue-green sea",
-      "caption": "Resting on the sea off Kaikōura. With a wingspan of around three metres, the northern royal albatross is one of the largest seabirds in the world.",
+      "alt": "A white Antipodean albatross with a pink bill and a few dark feathers on its back swimming on blue-green sea",
+      "caption": "Resting on the sea off Kaikōura. With a wingspan of around three metres, the Antipodean albatross is one of the largest albatrosses.",
       "date": "October 2025",
       "camera": "Sony α6700",
       "lens": "Sony FE 70–200mm F4 Macro G OSS II",
       "settings": "128mm · f/4 · 1/4000s · ISO 1250",
       "place": "Kaikōura, New Zealand",
-      "species": "Northern royal albatross (Diomedea sanfordi)"
+      "species": "Antipodean albatross (Diomedea antipodensis)"
     },
     {
       "slug": "cape-petrel",
