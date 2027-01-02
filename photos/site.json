@@ -32,8 +32,7 @@
       "Royal spoonbill",
       "Little black shag",
       "Australian coot",
-      "Hoary-headed grebe",
-      "Whio / blue duck"
+      "Hoary-headed grebe"
     ]
   },
   "home": {
@@ -140,6 +139,52 @@
       "source": {
         "name": "Department of Conservation",
         "url": "https://www.doc.govt.nz/nature/native-animals/birds/birds-a-z/black-stilt-kaki/"
+      }
+    },
+    {
+      "slug": "whio",
+      "name": "Whio",
+      "also": "Blue duck",
+      "latin": "Hymenolaimus malacorhynchos",
+      "cover": "whio-on-amber-water",
+      "facts": {
+        "Status": "Threatened, nationally vulnerable",
+        "In New Zealand": "Under 3,000 birds, with 863 pairs counted in 2021",
+        "Where they live": "Clean, fast-flowing rivers in the North and South Islands"
+      },
+      "text": [
+        "Whio live only in New Zealand, and are among the few waterfowl in the world that stay on fast-flowing rivers all year. They need clean water, so the more pairs there are, the healthier the river.",
+        "They nest on the riverbank, where stoats can take the eggs, the ducklings and even the female on the nest. While they moult in late summer they cannot fly, which makes them easier still to catch."
+      ],
+      "source": {
+        "name": "Department of Conservation",
+        "url": "https://www.doc.govt.nz/nature/native-animals/birds/birds-a-z/blue-duck-whio/"
+      },
+      "help": {
+        "title": "Helping whio",
+        "text": [
+          "The Department of Conservation (DOC) and Genesis have run a programme called Whio Forever since 2011, with help from volunteers, iwi and community groups. They trap stoats and other predators along the rivers, and raise young whio to release into the wild.",
+          "It is working. The 2021 count found 565 more pairs than in 2011. Here is how you can help:"
+        ],
+        "links": [
+          {
+            "url": "https://www.doc.govt.nz/our-work/whio-forever/",
+            "label": "See what Whio Forever does"
+          },
+          {
+            "url": "https://www.doc.govt.nz/our-work/whio-forever/ways-to-get-naturing-for-whio/",
+            "label": "Donate a trap, plant a tree or back a local group"
+          },
+          {
+            "url": "https://www.doc.govt.nz/get-involved/volunteer/",
+            "label": "Volunteer with DOC"
+          },
+          {
+            "url": "https://www.doc.govt.nz/nature/native-animals/birds/you-can-help-birds/",
+            "label": "Keep birds safe around your home, your dog and the river"
+          }
+        ],
+        "after": "If you meet whio on a river, watch from a distance, keep dogs away or on a lead, and take your rubbish home. If you see anyone harming wildlife, call 0800 DOC HOT (0800 362 468)."
       }
     },
     {
@@ -268,6 +313,7 @@
       "slug": "eleven-minutes-with-a-whio",
       "title": "Eleven minutes with a whio",
       "date": "December 2026",
+      "species": "whio",
       "summary": "A rare blue duck, feeding in an amber river. Eleven minutes, then it was gone.",
       "photos": [
         "whio-across-the-river",
