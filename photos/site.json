@@ -505,6 +505,21 @@
       "focus": "32% 50%"
     },
     {
+      "slug": "weka-with-two-chicks",
+      "file": "birds/JSG03048_1_DxO.jpg",
+      "title": "Keeping up with the family",
+      "collection": "birds",
+      "alt": "An adult weka with streaked brown feathers and a pink bill striding across wet grass, followed by two fluffy brown chicks",
+      "caption": "An adult leads the way across the grass with two fluffy chicks behind. Weka are large, flightless birds, found only in New Zealand.",
+      "species": "Weka (Gallirallus australis)",
+      "place": "New Zealand",
+      "date": "December 2026",
+      "camera": "Sony α7 V",
+      "lens": "Sony FE 200–600mm F5.6–6.3 G OSS",
+      "settings": "600mm · f/6.3 · 1/640s · ISO 320",
+      "focus": "50% 42%"
+    },
+    {
       "slug": "crested-grebes-in-a-heart",
       "file": "birds/JSG08313_1_DxO.jpg",
       "title": "Heart to heart",
@@ -530,6 +545,21 @@
       "date": "June 2025",
       "camera": "Sony α6700",
       "settings": "20s · ISO 3200"
+    },
+    {
+      "slug": "weka-chick-striding",
+      "file": "birds/JSG03101_1_DxO.jpg",
+      "title": "Big feet to fill",
+      "collection": "birds",
+      "alt": "A fluffy brown weka chick with a dark bill striding over short green grass, one large reddish foot stretched out in front",
+      "caption": "A chick in mid-stride, all fluff and feet.",
+      "species": "Weka (Gallirallus australis)",
+      "place": "New Zealand",
+      "date": "December 2026",
+      "camera": "Sony α7 V",
+      "lens": "Sony FE 200–600mm F5.6–6.3 G OSS",
+      "settings": "600mm · f/7.1 · 1/1250s · ISO 800",
+      "focus": "55% 32%"
     },
     {
       "slug": "hoiho-morning-meeting",
@@ -558,6 +588,21 @@
       "camera": "Sony α6700",
       "lens": "Sony FE 24–105mm F4 G OSS",
       "settings": "24mm · f/6.3 · 1/80s · ISO 5000"
+    },
+    {
+      "slug": "weka-with-wing-spread",
+      "file": "birds/JSG02651_1_DxO.jpg",
+      "title": "Hidden colours",
+      "collection": "birds",
+      "alt": "An adult weka with a red eye and pink bill standing in wet grass, one wing fanned down to show chestnut feathers barred with black",
+      "caption": "One wing fanned down, showing the chestnut and black bars that are usually folded away. Weka are known for being curious, and for making off with food and other small objects.",
+      "species": "Weka (Gallirallus australis)",
+      "place": "New Zealand",
+      "date": "December 2026",
+      "camera": "Sony α7 V",
+      "lens": "Sony FE 24–70mm F2.8 GM II",
+      "settings": "70mm · f/6.3 · 1/100s · ISO 100",
+      "focus": "40% 38%"
     },
     {
       "slug": "kotuku-on-the-mudflat",
