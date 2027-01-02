@@ -32,7 +32,8 @@
       "Royal spoonbill",
       "Little black shag",
       "Australian coot",
-      "Hoary-headed grebe"
+      "Hoary-headed grebe",
+      "Whio / blue duck"
     ]
   },
   "home": {
@@ -264,6 +265,26 @@
   ],
   "notes": [
     {
+      "slug": "eleven-minutes-with-a-whio",
+      "title": "Eleven minutes with a whio",
+      "date": "December 2026",
+      "summary": "A rare blue duck, feeding in an amber river. Eleven minutes, then it was gone.",
+      "photos": [
+        "whio-across-the-river",
+        "whio-facing-the-camera",
+        "whio-on-amber-water",
+        "whio-feeding-head-down",
+        "whio-at-the-edge-of-a-rock"
+      ],
+      "text": [
+        "My wife spotted it first, something moving on the far side of the river, 200 to 300 metres away. I took the first pictures just to be sure. It was a whio, a blue duck, and this may be a once in a lifetime meeting for us.",
+        "It was too busy to stop. It dipped, scraped at the rocks and at times swam right under the water, then came up with drops still on its head.",
+        "The water looks like strong tea, but it is clean. The colour comes from natural humic acids. Whio need clean water, so finding one is a good sign for a river.",
+        "Whio live nowhere else in the world. A 2021 count found 863 pairs, up from 558 five years earlier. Stoats are still their greatest danger, and trapping gives the nests a chance.",
+        "Eleven minutes after that first picture, the duck slipped behind the bushes and was gone. If you are lucky enough to meet one, keep your distance, keep dogs away and let it feed."
+      ]
+    },
+    {
       "slug": "a-first-date-in-the-reeds",
       "title": "A first date in the reeds",
       "date": "October 2025",
@@ -462,6 +483,21 @@
       "focus": "65% 70%"
     },
     {
+      "slug": "whio-on-amber-water",
+      "file": "birds/JSG04002_1_DxO.jpg",
+      "title": "Blue on amber",
+      "collection": "birds",
+      "alt": "A blue-grey whio with a yellow eye and pale bill swimming over amber stones, ripples spreading in front of it",
+      "caption": "A blue-grey duck on amber water. The river is clean; the colour comes from natural humic acids. There are thought to be fewer than 3,000 whio left.",
+      "species": "Whio / blue duck (Hymenolaimus malacorhynchos)",
+      "place": "New Zealand",
+      "date": "December 2026",
+      "camera": "Sony α7 V",
+      "lens": "Sony FE 200–600mm F5.6–6.3 G OSS",
+      "settings": "600mm · f/6.3 · 1/1250s · ISO 2500",
+      "focus": "44% 52%"
+    },
+    {
       "slug": "welcome-swallow-chasing-an-insect",
       "file": "birds/JSG00649_2_DxO.jpg",
       "title": "Lunch on the wing",
@@ -520,6 +556,21 @@
       "focus": "50% 42%"
     },
     {
+      "slug": "whio-at-the-edge-of-a-rock",
+      "file": "birds/JSG04097_1_DxO.jpg",
+      "title": "One last look",
+      "collection": "birds",
+      "alt": "A whio standing at the edge of a grey rock, its speckled chest bent down and its pale bill dripping over amber water",
+      "caption": "Feeding at the edge of a rock, near the end of our eleven minutes together. Whio can seem tame, but they need space, so watch them from a distance.",
+      "species": "Whio / blue duck (Hymenolaimus malacorhynchos)",
+      "place": "New Zealand",
+      "date": "December 2026",
+      "camera": "Sony α7 V",
+      "lens": "Sony FE 200–600mm F5.6–6.3 G OSS",
+      "settings": "600mm · f/6.3 · 1/1250s · ISO 1600",
+      "focus": "50% 52%"
+    },
+    {
       "slug": "crested-grebes-in-a-heart",
       "file": "birds/JSG08313_1_DxO.jpg",
       "title": "Heart to heart",
@@ -560,6 +611,21 @@
       "lens": "Sony FE 200–600mm F5.6–6.3 G OSS",
       "settings": "600mm · f/7.1 · 1/1250s · ISO 800",
       "focus": "55% 32%"
+    },
+    {
+      "slug": "whio-facing-the-camera",
+      "file": "birds/JSG03948_1_DxO.jpg",
+      "title": "Face to face",
+      "collection": "birds",
+      "alt": "A whio facing the camera in shallow amber water, drops on its dark head and its pale bill touching the surface",
+      "caption": "Water drops on its head, between dives for food. The soft black tip of the bill works like a bumper as the duck scrapes over rocks for insects.",
+      "species": "Whio / blue duck (Hymenolaimus malacorhynchos)",
+      "place": "New Zealand",
+      "date": "December 2026",
+      "camera": "Sony α7 V",
+      "lens": "Sony FE 200–600mm F5.6–6.3 G OSS",
+      "settings": "600mm · f/6.3 · 1/1250s · ISO 4000",
+      "focus": "56% 48%"
     },
     {
       "slug": "hoiho-morning-meeting",
@@ -605,6 +671,21 @@
       "focus": "40% 38%"
     },
     {
+      "slug": "whio-across-the-river",
+      "file": "birds/JSG03213_1_DxO.jpg",
+      "title": "First glimpse",
+      "collection": "birds",
+      "alt": "A small blue-grey whio swimming beside a fallen log on an amber river, under hanging ferns and leafy branches",
+      "caption": "My wife saw something moving on the far side of the river, 200 to 300 metres away. I took this to check what it was: a whio, or blue duck, found only in New Zealand.",
+      "species": "Whio / blue duck (Hymenolaimus malacorhynchos)",
+      "place": "New Zealand",
+      "date": "December 2026",
+      "camera": "Sony α7 V",
+      "lens": "Sony FE 200–600mm F5.6–6.3 G OSS",
+      "settings": "600mm · f/6.3 · 1/320s · ISO 2000",
+      "focus": "56% 66%"
+    },
+    {
       "slug": "kotuku-on-the-mudflat",
       "file": "birds/JSG08598_DxO.jpg",
       "title": "Dressed for the occasion",
@@ -645,6 +726,21 @@
       "camera": "Sony α6700",
       "lens": "Sony E 11mm F1.8",
       "settings": "11mm · f/1.8 · 1/60s · ISO 800"
+    },
+    {
+      "slug": "whio-feeding-head-down",
+      "file": "birds/JSG04022_1_DxO.jpg",
+      "title": "Head down",
+      "collection": "birds",
+      "alt": "A whio stretched low on dark amber water, its neck reaching forward and the tip of its bill under the surface",
+      "caption": "Busy feeding, with its bill under the surface. Stoats are the greatest danger to whio. They take eggs, ducklings and even females on the nest.",
+      "species": "Whio / blue duck (Hymenolaimus malacorhynchos)",
+      "place": "New Zealand",
+      "date": "December 2026",
+      "camera": "Sony α7 V",
+      "lens": "Sony FE 200–600mm F5.6–6.3 G OSS",
+      "settings": "600mm · f/6.3 · 1/1250s · ISO 2000",
+      "focus": "52% 64%"
     },
     {
       "slug": "milky-way-above-a-farm-fence",
