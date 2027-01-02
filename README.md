@@ -10,7 +10,8 @@ the photo pages are generated locally and committed.
   `home` in `photos/site.json`
 - `/birds/`: every species. `/birds/<slug>/` is a page for each entry in
   `species`, with facts, their source, an optional `help` section (see `whio`),
-  and every photo whose `species` contains the entry's `latin` name
+  and every photo whose `species` contains the entry's `latin` name,
+  grouped under the day it was taken (the photo's `taken`, as `YYYY-MM-DD`)
 - `/notes/`, `/notes/<slug>/`: field notes, from `notes` (newest first). Each
   paragraph in `text` follows the photo in the same position in `photos`. With no
   notes, remove "Field notes" from `NAV` in `tools/render.py`
