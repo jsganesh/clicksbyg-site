@@ -1,5 +1,7 @@
 """Species pages, the Birds index and field notes, from the "species" and
 "notes" lists in photos/site.json. Facts carry a link to where they came from."""
+import sys
+from datetime import date
 from html import escape as e
 
 import seo
@@ -82,24 +84,28 @@ def build_index(d, write, root):
         body, current="/birds/", url="/birds/", og_image=f"/img/{d['species'][0]['cover']}-1280.jpg"))
 
 
-def _count(n):
-    words = "Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve".split()
-    return words[n] if n < len(words) else str(n)
+def _sightings(s):
+    """The species' photos under the day they were taken, newest day first."""
+    days = {}
+    for p in s["photos"]:
+        if not p.get("taken"):
+            sys.exit(f"{p['slug']}: needs \"taken\": \"YYYY-MM-DD\" because {s['name']} has its own page")
+        days.setdefault(date.fromisoformat(p["taken"]), []).append(p)
+    return '</section>\n    <section class="band">'.join(
+        f'<h2>{day.day} {day:%B %Y}</h2><div class="shots two">{"".join(shot(p, "", WIDE_SIZES) for p in days[day])}</div>'
+        for day in sorted(days, reverse=True))
 
 
 def build_species(d, write, root):
     for i, s in enumerate(d["species"]):
         after = d["species"][(i + 1) % len(d["species"])]
         cover = d["by_slug"][s["cover"]]
-        shown = s["photos"]
-        heading = "The photograph" if len(shown) == 1 else f"All {_count(len(shown)).lower()} photographs"
         body = fill(
             "species.html", slug=cover["slug"], name=e(s["name"]), also=e(s["also"]), latin=e(s["latin"]),
             cover=picture(cover, "(max-width: 900px) 100vw, 62vw", loading="eager", priority=True),
             facts="".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in s["facts"].items()),
             source=f'<a href="{e(s["source"]["url"])}">{e(s["source"]["name"])}</a>',
-            text="".join(f"<p>{e(t)}</p>" for t in s["text"]), heading=heading,
-            photos="".join(shot(p, p.get("date", ""), WIDE_SIZES) for p in shown),
+            text="".join(f"<p>{e(t)}</p>" for t in s["text"]), sightings=_sightings(s),
             notes=_help_line(s) + _note_links(d, s), help=_help_section(s),
             next_slug=after["slug"], next_name=e(after["name"]))
         write(root / "birds" / s["slug"] / "index.html", page(
