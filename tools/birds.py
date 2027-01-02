@@ -100,7 +100,8 @@ def build_species(d, write, root):
             source=f'<a href="{e(s["source"]["url"])}">{e(s["source"]["name"])}</a>',
             text="".join(f"<p>{e(t)}</p>" for t in s["text"]), heading=heading,
             photos="".join(shot(p, p.get("date", ""), WIDE_SIZES) for p in shown),
-            notes=_help_line(s) + _note_links(d, s), next_slug=after["slug"], next_name=e(after["name"]))
+            notes=_help_line(s) + _note_links(d, s), help=_help_section(s),
+            next_slug=after["slug"], next_name=e(after["name"]))
         write(root / "birds" / s["slug"] / "index.html", page(
             d["site"], e(f"{s['name']} ({s['also'].split(',')[0]}) Photos and Facts | {d['site']['name']}"),
             seo.clip(f"{s['name']}, {s['also'].split(',')[0].lower()} ({s['latin']}). {s['text'][0]}"),
@@ -108,11 +109,23 @@ def build_species(d, write, root):
 
 
 def _help_line(s):
-    """A way to help, on the pages of birds whose status starts with "Threatened"."""
-    if not s["facts"].get("Status", "").startswith("Threatened"):
+    """A way to help, on the pages of birds whose status starts with "Threatened"
+    and that have no help section of their own."""
+    if s.get("help") or not s["facts"].get("Status", "").startswith("Threatened"):
         return ""
     return ('<p>Want to help birds like this one? The Department of Conservation lists '
             f'<a href="{DOC_VOLUNTEER}">ways to volunteer around the country</a>.</p>')
+
+
+def _help_section(s):
+    """A species' own "help" entry: what is being done for it, and links to join in."""
+    h = s.get("help")
+    if not h:
+        return ""
+    links = "".join(f'<li><a href="{e(a["url"])}">{e(a["label"])}</a></li>' for a in h["links"])
+    return (f'<section class="band sp-text"><h2>{e(h["title"])}</h2><div>'
+            + "".join(f"<p>{e(t)}</p>" for t in h["text"])
+            + f'<ul>{links}</ul><p>{e(h["after"])}</p></div></section>')
 
 
 def _note_links(d, s):
